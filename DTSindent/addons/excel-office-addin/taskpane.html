@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mapping comment indenter</title>
+    <script
+      type="text/javascript"
+      src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"
+    ></script>
+    <style>
+      :root {
+        --bg: #0f1419;
+        --surface: #1a222c;
+        --border: #2d3a47;
+        --text: #e7eef5;
+        --muted: #8b9aab;
+        --accent: #3d9cf0;
+        --accent-dim: #2563a8;
+        --font: "Segoe UI", system-ui, sans-serif;
+        --mono: Consolas, "Courier New", monospace;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font);
+        font-size: 14px;
+        color: var(--text);
+        background: var(--bg);
+      }
+      .app {
+        padding: 12px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .lede {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .mono {
+        font-family: var(--mono);
+        font-size: 0.92em;
+      }
+      .toolbar {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 12px;
+        padding: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .chk {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+      .panels {
+        display: grid;
+        gap: 10px;
+      }
+      @media (min-width: 640px) {
+        .panels {
+          grid-template-columns: 1fr auto 1fr;
+          align-items: stretch;
+        }
+        .panel-actions {
+          flex-direction: column;
+          justify-content: center;
+        }
+      }
+      .panel-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .editor {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 220px;
+        padding: 8px 10px;
+        font-family: var(--mono);
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        resize: vertical;
+      }
+      .editor.out {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .panel-actions {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      @media (min-width: 640px) {
+        .panel-actions {
+          flex-direction: column;
+        }
+      }
+      .btn {
+        font-family: var(--font);
+        font-size: 12px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: var(--accent-dim);
+        border-color: var(--accent);
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>Mapping comment indenter</h1>
+        <p class="lede">
+          Format mapping comments (• ○ ♦ ♣ ♠). Paste from a cell, copy result back into Excel.
+        </p>
+      </header>
+
+      <section class="toolbar" aria-label="Options">
+        <label class="chk">
+          <input type="checkbox" id="optSplitIfThen" checked />
+          Split <span class="mono">IF … THEN …</span> on one line
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="optSplitOtherwise" checked />
+          Split <span class="mono">OTHERWISE …</span> (○ action below)
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="optPreserveBlank" checked />
+          Preserve blank lines
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="optUppercaseFunctions" />
+          Uppercase known function keywords
+        </label>
+      </section>
+
+      <div class="panels">
+        <div class="panel">
+          <label class="panel-label" for="input">Input</label>
+          <textarea id="input" class="editor" spellcheck="false"></textarea>
+        </div>
+        <div class="panel panel-actions">
+          <button type="button" id="btnFormat" class="btn primary">Format</button>
+          <button type="button" id="btnCopy" class="btn">Copy output</button>
+        </div>
+        <div class="panel">
+          <label class="panel-label" for="output">Indented output</label>
+          <pre id="output" class="editor out" aria-live="polite"></pre>
+        </div>
+      </div>
+    </div>
+
+    <script src="formatter-core.js"></script>
+    <script src="taskpane.js"></script>
+  </body>
+</html>

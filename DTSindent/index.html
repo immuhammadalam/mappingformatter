@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VICS mapping comment formatter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Mapping comment indenter</h1>
+      <p class="lede">
+        Paste mapping comments and format them to the VICS / Mapping Standard bullet hierarchy
+        (<span class="mono">•</span> → <span class="mono">○</span> → <span class="mono">♦</span> → <span class="mono">♣</span> → <span class="mono">♠</span>),
+        with two spaces per nesting level.
+      </p>
+    </header>
+
+    <section class="toolbar" aria-label="Options">
+      <label class="chk">
+        <input type="checkbox" id="optSplitIfThen" checked />
+        Split <span class="mono">IF … THEN …</span> when the action is on the same line
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="optSplitOtherwise" checked />
+        Split <span class="mono">OTHERWISE …</span> (• <span class="mono">OTHERWISE</span> then ○ action)
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="optPreserveBlank" checked />
+        Preserve blank lines
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="optUppercaseFunctions" />
+        Uppercase known function keywords at line start
+      </label>
+    </section>
+
+    <div class="panels">
+      <div class="panel">
+        <label class="panel-label" for="input">Input</label>
+        <textarea
+          id="input"
+          class="editor"
+          spellcheck="false"
+          placeholder="Example:
+[v1]
+// Note for developers
+MAP from DEFAULT-LANGUAGE
+IF tradeItemUnitDescriptorCode is ORDERABLE THEN LOOKUP &quot;MySheet/code&quot; from Source to target
+OTHERWISE NO-MAP"
+        ></textarea>
+      </div>
+      <div class="panel panel-actions">
+        <button type="button" id="btnFormat" class="btn primary">Format</button>
+        <button type="button" id="btnCopy" class="btn">Copy output</button>
+      </div>
+      <div class="panel">
+        <label class="panel-label" for="output">Indented output</label>
+        <pre id="output" class="editor out" aria-live="polite"></pre>
+      </div>
+    </div>
+
+    <details class="reference">
+      <summary>Standard reminders (from Concept VICS &amp; Mapping Standard)</summary>
+      <div class="reference-body">
+        <h2>Element order</h2>
+        <ol>
+          <li>Version <span class="mono">[v1]</span></li>
+          <li>Note(s) <span class="mono">// …</span></li>
+          <li>Instructions / language (e.g. <span class="mono">MAP from EACH-LANGUAGE</span>)</li>
+          <li>Transformation logic (functions)</li>
+          <li>Empty value logic only when needed</li>
+        </ol>
+        <h2>Bullets &amp; indentation</h2>
+        <p>
+          Symbols in order: <span class="mono">•</span> (Alt+7), <span class="mono">○</span> (Alt+9),
+          <span class="mono">♦</span> (Alt+4), <span class="mono">♣</span> (Alt+5), <span class="mono">♠</span> (Alt+6).
+          First bullet is not indented; each deeper level adds <strong>two spaces</strong> before its bullet.
+        </p>
+        <h2>Root vs nested lines</h2>
+        <p>
+          Top-level instructions such as <span class="mono">MAP</span>, <span class="mono">LOOKUP</span>,
+          <span class="mono">NO-MAP</span>, <span class="mono">DIRECT-COPY</span>, <span class="mono">CREATE</span>,
+          etc. stay <strong>without</strong> a leading bullet.           <span class="mono">IF</span> and <span class="mono">OTHERWISE</span> at column depth 0 use
+          <span class="mono">•</span> (siblings). If the <span class="mono">OTHERWISE</span> action is on the
+          same line (e.g. <span class="mono">OTHERWISE NO-MAP</span>), it splits to
+          <span class="mono">• OTHERWISE</span> and a nested <span class="mono">○</span> action line.
+          Indented lines (or lines that already use bullets) are re-aligned to the standard spacing and symbol sequence.
+        </p>
+        <h2>Delimiters (quick ref)</h2>
+        <ul>
+          <li><span class="mono">' '</span> — attribute name</li>
+          <li><span class="mono">" "</span> — code list, sheet, or DEFAULT output</li>
+          <li><span class="mono">( )</span> — clarification</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+  <script src="formatter-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
